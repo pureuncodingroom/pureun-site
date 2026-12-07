@@ -17,3 +17,22 @@
 .bh .header_wrap .main_menu .menu_dropdown-content{height:calc(var(--pu-row) * var(--pu-rows) + var(--pu-pad))}
 .bh .header_wrap .main_menu .menu_dropdown-content>li>a{line-height:var(--pu-row);padding:0}
 .bh .header_wrap.menu-open::before{height:calc(100% + var(--pu-row) * var(--pu-rows) + var(--pu-pad))}
+/* 상담문의 상자 — 오시는길 쪽 맨 위 (2026-12-07 홈페이지 손질)
+   머리의 «상담문의» 단추가 inquiry/#contact 로 온다. 머리띠가 고정이라 그만큼 띄운다.
+   번호를 누르면 전화가 걸리고, 방문 집계(pu-count.js)가 «전화 누름»으로 센다. */
+.pu_contact{scroll-margin-top:110px;max-width:1100px;margin:0 auto 56px;padding:32px 28px;border:1px solid #dbe3f4;border-radius:16px;background:#f6f8fd;text-align:center;box-sizing:border-box}
+.pu_contact_t{margin:0 0 8px;font-size:28px;font-weight:700;color:#111}
+.pu_contact_d{margin:0 0 22px;font-size:17px;line-height:1.6;color:#444;word-break:keep-all}
+.pu_contact_list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pu_contact_card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px;border-radius:12px;background:#1d3e8b;color:#fff !important;text-decoration:none !important;box-sizing:border-box}
+.pu_contact_card:hover,.pu_contact_card:focus-visible{background:#16316f}
+.pu_contact_card:focus-visible{outline:3px solid #1d3e8b;outline-offset:2px}
+.pu_contact_n{font-size:16px;font-weight:600;opacity:.9}
+.pu_contact_tel{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pu_contact_mail{margin:18px 0 0;font-size:16px;color:#444}
+.pu_contact_mail a{display:inline-block;padding:4px 6px;color:#1d3e8b;font-weight:600}
+.pu_contact_mail a:focus-visible,.map_info .info_wrap a:focus-visible{outline:2px solid #1d3e8b;outline-offset:2px;border-radius:3px}
+.map_info .info_wrap a{color:inherit;text-decoration:underline}
+@media (max-width:992px){.pu_contact_list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.pu_contact{margin:0 8px 40px;padding:22px 10px}.pu_contact_t{font-size:22px}.pu_contact_list{gap:8px}.pu_contact_card{padding:14px 6px}.pu_contact_tel{font-size:clamp(14px,3.9vw,18px)}}
+@media (max-width:359px){.pu_contact_list{grid-template-columns:1fr}.pu_contact_tel{font-size:18px}}
