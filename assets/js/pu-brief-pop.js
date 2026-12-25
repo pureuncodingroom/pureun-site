@@ -77,7 +77,7 @@
     var 덮개 = 만들기('div', 'pb_pop_dim');
     var 창 = 만들기('div', 'pb_pop');
     창.setAttribute('role', 'dialog');
-    창.setAttribute('aria-modal', 'true');
+    창.setAttribute('aria-modal', 'false');   // 모서리 작은 창 — 뒤 화면을 막지 않는다(2026-12-24)
     창.setAttribute('aria-labelledby', 'pbPopTitle');
 
     var 머리 = 만들기('div', 'pb_pop_head');
@@ -141,19 +141,20 @@
     덮개.appendChild(창);
 
     function 닫기() {
+      var 안에있음 = 덮개.contains(document.activeElement);
       document.removeEventListener('keydown', 키);
       if (덮개.parentNode) 덮개.parentNode.removeChild(덮개);
       쓰기('sessionStorage', 닫음열쇠, '1');
-      if (앞에있던 && 앞에있던.focus) { try { 앞에있던.focus(); } catch (e) { /* 무시 */ } }
+      if (안에있음 && 앞에있던 && 앞에있던 !== document.body && 앞에있던.focus) {
+        try { 앞에있던.focus(); } catch (e) { /* 무시 */ }
+      }
     }
     function 키(e) { if (e.key === 'Escape' || e.keyCode === 27) 닫기(); }
     하루.addEventListener('click', function () { 쓰기('localStorage', 숨김열쇠, 오늘()); 닫기(); });
     닫기단추.addEventListener('click', 닫기);
-    덮개.addEventListener('click', function (e) { if (e.target === 덮개) 닫기(); });
     document.addEventListener('keydown', 키);
 
     document.body.appendChild(덮개);
-    try { 닫기단추.focus(); } catch (e) { /* 무시 */ }
   }
 
   function 시작() {

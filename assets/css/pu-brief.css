@@ -68,10 +68,29 @@
 .pb_pop_foot button:hover{background:#e2e8f0;color:#0f172a}
 .pb_pop_foot .pb_pop_day{color:#64748b}
 .pb_pop_foot .pb_pop_close{background:#e2e8f0;color:#0f172a;font-weight:700}
-@media (max-width:640px){
-  .pb_pop_dim{align-items:flex-end;padding:10px}
-  .pb_pop{max-height:82vh;border-radius:14px}
-  .pb_pop_head{padding:16px 16px 12px}
-  .pb_pop_title{font-size:18px}
-  .pb_pop_body{padding:4px 16px 12px}
+.pu_brief a:focus-visible,.pb_pop a:focus-visible,.pb_pop button:focus-visible{outline:3px solid #1e40af;outline-offset:2px;border-radius:4px}
+
+/* ══ [puPopCorner] 첫 화면 팝업 — 가운데서 화면을 가리지 않고 «모서리 작은 창»으로 (2026-12-24, 대표 승인 시안 ③④)
+   팝업은 그대로 뜬다(11-18 지시). 덮개의 어두운 바탕만 걷고, PC 는 오른쪽 아래·폰은 아래 띠 위에 선다.
+   PC 는 법령 3건만, 폰은 제목·기간과 «전체 보기»만 — 나머지는 글 쪽에서 본다. 위 묶음보다 뒤에 있어야 이긴다.
+   z-index 는 폰 아래 띠(995)·고정 머리띠(1000)·폰 메뉴 판(1001) 아래에 두어 사무소 판과 메뉴를 가리지 않는다. */
+.pb_pop_dim{inset:auto 24px 136px auto;z-index:990;display:block;width:340px;max-width:calc(100vw - 16px);padding:0;background:transparent}
+.pb_pop{max-width:none;max-height:calc(100vh - 230px);border:1px solid #dbe3f4;box-shadow:0 12px 36px rgba(15,23,42,.28)}
+.pb_pop_head{padding:14px 16px 12px}
+.pb_pop_title{font-size:17px}
+.pb_pop_body{padding:2px 16px 10px}
+.pb_pop_body .pb_pop_sec ~ .pb_pop_sec,.pb_pop_body .pb_pop_sec ~ .pb_pop_sec + .pb_pop_list{display:none}
+.pb_pop_list li:nth-child(n+4){display:none}
+.pb_pop_more{margin-top:10px;padding:9px 12px}
+.pb_pop_foot{padding:6px 10px}
+.pb_pop_foot button{font-size:13px}
+@media (max-width:992px){
+  .pb_pop_dim{inset:auto 8px calc(74px + env(safe-area-inset-bottom)) 8px;width:auto;max-width:none}
+  .pb_pop{max-height:none;border-radius:14px}
+  .pb_pop_eyebrow,.pb_pop_body .pb_pop_sec,.pb_pop_body .pb_pop_list{display:none}
+  .pb_pop_head{padding:12px 14px 4px}
+  .pb_pop_body{padding:0 14px 12px;background:#10192b}
+  .pb_pop_more{margin:8px 0 0;background:#fff;color:#10192b}
+  .pb_pop_more:hover{background:#e2e8f0;color:#10192b}
+  .pb_pop_more:focus-visible{outline-color:#93c5fd}
 }

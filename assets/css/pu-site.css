@@ -36,3 +36,59 @@
 @media (max-width:992px){.pu_contact_list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.pu_contact{margin:0 8px 40px;padding:22px 10px}.pu_contact_t{font-size:22px}.pu_contact_list{gap:8px}.pu_contact_card{padding:14px 6px}.pu_contact_tel{font-size:clamp(14px,3.9vw,18px)}}
 @media (max-width:359px){.pu_contact_list{grid-template-columns:1fr}.pu_contact_tel{font-size:18px}}
+
+/* ══ [puSiteTidy] 홈페이지 손질 (2026-12-24, 대표 승인 시안 ①~⑦) ══════════════════════
+   ①② 브리핑·소식(옛 공지사항) — 머리 그림을 낮추고, 목록은 번호·제목·작성일만.
+       «작성자»는 늘 같고 «조회»는 굳힌 쪽이라 늘 0 이어서 뺐다(칸은 쪽에 그대로 있다 — 서버 글짓기가 읽는다).
+       머리 그림은 «게시판이 있는 쪽»(.has_board)만 낮춘다 — 다른 소개 쪽은 그대로.
+   ⑤   폰 아래 띠 — 동작은 assets/js/pu-site.js. PC 의 상담문의 띠가 숨는 폭(992px)부터 보인다.
+   ⑥   첫 화면 구역 사이 여백(PC).
+   ⑦   오시는길 — PC 에서 지도 두 칸 두 줄, 주소 한 줄. */
+.bh.has_board .sub_top_banner{height:250px}
+.bh.has_board .sub_top_banner_content_wrap{height:100%;padding-top:70px;box-sizing:border-box}
+.bh.has_board #content{padding-top:64px}
+.bh.board table.list_wrap{table-layout:fixed;width:100%}
+.bh.board table.list_wrap thead th:first-child,.bh.board table.list_wrap td.number{width:76px}
+.bh.board table.list_wrap th.title{width:auto}
+.bh.board table.list_wrap thead th:nth-child(3),.bh.board table.list_wrap td.author,
+.bh.board table.list_wrap thead th:nth-child(5),.bh.board table.list_wrap td.readNum{display:none}
+.bh.board table.list_wrap thead th:nth-child(4),.bh.board table.list_wrap td.time{display:table-cell;width:130px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bh.board table.list_wrap td.title{text-align:left}
+.bh.board table.list_wrap td.title a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bh.board table.list_wrap td.title a:focus-visible{outline:2px solid #1d3e8b;outline-offset:2px;border-radius:3px}
+.section4 .map_content .map_info p br{display:none !important}   /* 테마의 보임·숨김 이름표(ds-*)가 !important 라 같은 힘으로 */
+@media (min-width:993px){
+  .bh section.section2,.bh section.section3,.bh section.section4{padding:84px 0}
+  .section4 .bh_row>div[class*="col-3"]{flex:0 0 50%;max-width:50%;margin-bottom:44px !important}   /* 테마의 여백 이름표(lg:mb-0)가 !important */
+  .bh section.section4 .map_content .root_daum_roughmap .wrap_map{height:300px !important}
+  .bh section.section4 .map_content .map_info{justify-content:flex-start;gap:16px}
+  .bh section.section4 .map_content .map_info p{white-space:nowrap}
+  /* 자가진단 단추가 상담문의 띠의 대전지사 번호를 가리던 것 — 띠 위로 올린다 */
+  body #puSelfcheckCta{bottom:78px}
+}
+.pu_bar{display:none}
+@media (max-width:992px){
+  .bh.has_board .sub_top_banner{height:150px}
+  .bh.has_board .sub_top_banner_content_wrap{padding-top:56px}
+  .bh.has_board #content{padding-top:28px}
+  .bh.board table.list_wrap thead th:first-child,.bh.board table.list_wrap td.number{width:36px;padding-left:0;padding-right:0}
+  .bh.board table.list_wrap thead th:nth-child(4),.bh.board table.list_wrap td.time{display:none !important}   /* 테마 lg:ds-r(!important)가 992px 에서 겹침 */
+  .bh.board table.list_wrap td.title{padding-left:6px;padding-right:0}
+  .bh.board table.list_wrap td.title a{font-size:clamp(13px,3.9vw,15px);letter-spacing:-.4px}   /* 기간이 든 제목이 폰 한 줄에 다 보이게 */
+  .bh.board table.list_wrap td.title .info{display:none !important}   /* 테마 ds-b(!important) 덮어쓰기 */
+  .pu_bar{position:fixed;left:0;right:0;bottom:0;z-index:995;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(16,25,43,.97);box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+  .pu_bar_btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:0;padding:0 8px;border:0;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .pu_bar_tel{background:#1d3e8b;color:#fff}
+  .pu_bar_chk{background:#fff;color:#10192b !important}
+  .pu_bar_btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .pu_bar_office:focus-visible{outline:3px solid #1d3e8b;outline-offset:2px}   /* 흰 판 위라 어두운 테두리 */
+  .pu_bar_sheet{position:absolute;left:10px;right:10px;bottom:100%;max-height:calc(100vh - 84px);overflow-y:auto;margin-bottom:8px;padding:12px;border-radius:14px;background:#fff;box-shadow:0 12px 36px rgba(15,23,42,.35)}
+  .pu_bar_sheet[hidden]{display:none}
+  .pu_bar_sheet_t{margin:0 2px 8px;color:#475569;font-size:14px;font-weight:600}
+  .pu_bar_office{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 14px;border-radius:10px;background:#f1f5f9;color:#10192b !important;text-decoration:none !important}
+  .pu_bar_office + .pu_bar_office{margin-top:6px}
+  .pu_bar_office_n{font-size:16px;font-weight:600}
+  .pu_bar_office_tel{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#1d3e8b}
+  body.pu_bar_on{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.pu_bar_on #puSelfcheckCta{display:none}
+}
