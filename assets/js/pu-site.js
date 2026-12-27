@@ -95,9 +95,30 @@
     document.body.classList.add('pu_bar_on');
   }
 
-  /* ③ 공용 스크립트 묶음을 두 번 다 못 받았으면 표시만 붙인다 — 모양은 pu-site.css 의 [puNoLib] (2026-12-27) */
+  /* ③ 공용 스크립트 묶음을 두 번 다 못 받았으면 표시를 붙이고 폰 메뉴 열기·닫기만 최소한 이어 준다 — 모양은 pu-site.css 의 [puNoLib] (2026-12-27) */
   function 묶음없음() {
-    if (!window.jQuery) document.documentElement.classList.add('pu_nolib');
+    if (!window.jQuery) {
+      document.documentElement.classList.add('pu_nolib');
+      document.addEventListener('click', function (e) {
+        var openBtn = e.target && e.target.closest ? e.target.closest('.bh_layer_toggle[data-target]') : null;
+        if (openBtn) {
+          var cls = openBtn.getAttribute('data-target');
+          var target = cls ? document.getElementsByClassName(cls)[0] : null;
+          if (target) { e.preventDefault(); target.classList.add('on'); }
+          return;
+        }
+        var closeEl = e.target && e.target.closest ? e.target.closest('.bh_layer_close, .bh_layer_dimmed') : null;
+        if (closeEl) {
+          var layer = closeEl.closest('.bh_layer');
+          if (layer) { e.preventDefault(); layer.classList.remove('on'); }
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var opened = document.querySelector('.bh_layer.on');
+        if (opened) opened.classList.remove('on');
+      });
+    }
   }
 
   function 시작() {

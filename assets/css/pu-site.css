@@ -15,8 +15,10 @@
    묶음 하나가 빠지면 고객사 로고가 «한 곳만 화면 가득» 나오고, 구역 제목이 숨은 채 남았다. 쪽 머리의 [puRetry] 가 한 번 더 받고,
    그래도 안 되면 assets/js/pu-site.js 가 <html> 에 pu_nolib 을 붙인다 — 로고는 여러 줄로 다 보이고(둘째 줄은 같은 로고라 감춘다), 제목·메뉴가 보인다. */
 .gall_logo .swiper-default:not(.swiper-initialized) .swiper-slide,.gall_logo .swiper-logo2:not(.swiper-initialized) .swiper-slide{width:calc((100% - 100px) / 6);margin-inline-end:20px}
-.pu_nolib .gall_logo .swiper-default .swiper-wrapper{flex-wrap:wrap;justify-content:center}
+.pu_nolib .gall_logo .swiper-default .swiper-wrapper{flex-wrap:wrap;justify-content:center;column-gap:20px}
+.pu_nolib .gall_logo .swiper-default:not(.swiper-initialized) .swiper-slide{margin-inline-end:0}
 .pu_nolib .gall_logo .swiper-logo2{display:none}
+@media (max-width:992px){.pu_nolib .gall_logo .swiper-default:not(.swiper-initialized) .swiper-slide{width:calc((100% - 40px) / 3)}}
 .pu_nolib .animate-in{visibility:visible !important;opacity:1 !important}
 .pu_nolib [data-aos]{opacity:1 !important;transform:none !important}
 .pu_nolib .header_wrap,.pu_nolib .mobile_header_wrap{background-color:rgba(16,25,43,.96) !important}
