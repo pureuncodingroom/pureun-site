@@ -95,7 +95,13 @@
     document.body.classList.add('pu_bar_on');
   }
 
+  /* ③ 공용 스크립트 묶음을 두 번 다 못 받았으면 표시만 붙인다 — 모양은 pu-site.css 의 [puNoLib] (2026-12-27) */
+  function 묶음없음() {
+    if (!window.jQuery) document.documentElement.classList.add('pu_nolib');
+  }
+
   function 시작() {
+    try { 묶음없음(); } catch (e) { /* 표시를 못 붙여도 쪽은 그대로 보인다 */ }
     try { 날짜만(); } catch (e) { /* 못 줄여도 쪽은 그대로 보인다 */ }
     try { 아래띠(); } catch (e) { /* 띠를 못 그려도 쪽은 그대로 보인다 */ }
   }
