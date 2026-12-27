@@ -405,7 +405,7 @@ $(document).ready(function(){
 			bulletClass: "main_slide_pagination_bullet",
 			bulletActiveClass: "active",
 			renderBullet: (idx, className) => {
-				return `<div class="${className}"><p class="num">${String(idx + 1).padStart(2, 0)}</p><div class="bar"></div></div>`
+				return `<div class="${className}" role="button" aria-label="${idx + 1}번 장면 보기"><p class="num">${String(idx + 1).padStart(2, 0)}</p><div class="bar"></div></div>`
 			}
 		},
 					autoplay: {
@@ -1373,6 +1373,7 @@ $(document).ready(function(){
 <script src="assets/js/pu-brief-pop.js" defer></script>
 <script src="assets/js/pu-count.js" defer></script>
 <script src="assets/js/pu-site.js" defer></script>
+<script src="assets/js/pu-hero3d-load.js" defer></script>
 <!-- 푸른노무법인 24시간 무료 노무 자가진단 바로가기 -->
 <style>
   #puSelfcheckCta{position:fixed;right:18px;bottom:22px;z-index:9990;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff!important;text-decoration:none!important;padding:12px 18px;border-radius:999px;font:700 14px/1.2 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;box-shadow:0 8px 24px rgba(30,58,138,.36);transition:transform .15s ease,box-shadow .15s ease}

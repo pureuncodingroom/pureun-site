@@ -197,3 +197,14 @@
   .pu_all_cols{grid-template-columns:minmax(0,1fr);gap:22px}
   .pu_all_col li a{padding:9px 0}
 }
+
+/* ══ [puHero3d] 첫 화면 3D (2026-12-28 대표 승인) — 3D 가 켜졌을 때(.pu3d)만 듣는다. 못 켜면 원래 사진 그대로 ══ */
+.swiper-main.pu3d{position:relative;background:#0a1a34}
+.pu3d_cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.swiper-main.pu3d .swiper-wrapper{visibility:hidden}
+.pu3d_text{display:none}
+.swiper-main.pu3d .pu3d_text{display:block;position:absolute;inset:0;z-index:5;pointer-events:none}
+.swiper-main.pu3d .pu3d_text .slider_content_wrap{background:linear-gradient(90deg,rgba(6,16,36,.62) 0%,rgba(6,16,36,.34) 42%,rgba(6,16,36,0) 72%)}
+.swiper-main .main_slide_pagination_bullet{cursor:pointer;padding:10px 4px;margin:-10px -4px}
+.swiper-main .main_slide_pagination_bullet:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:3px}
+@media (max-width:767px){.swiper-main.pu3d .pu3d_text .slider_content_wrap{background:linear-gradient(180deg,rgba(6,16,36,.30) 0%,rgba(6,16,36,.46) 45%,rgba(6,16,36,0) 78%)}}
