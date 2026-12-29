@@ -23,14 +23,45 @@
 .pu_nolib [data-aos]{opacity:1 !important;transform:none !important}
 .pu_nolib .header_wrap,.pu_nolib .mobile_header_wrap{background-color:rgba(16,25,43,.96) !important}
 
-/* ── 펼침 메뉴 판 높이 = 행 수 × 행 높이 (대표 지시 2026-11-22 「주요업무에 AI가 있는데 창이 너무 내려온 것 같다 · 계산해 달라」) ──
-   테마는 흰 판을 345px(헤더 80 + 5행 265)로 박아 두었다. 주요업무가 여섯 행이 되자 맨 아래 「AI 인사노무 시스템」이 판 밖(사진 위)에 걸렸다.
-   그래서 ① 행 높이를 53→38px 로 줄이고(2026-12-27 주요업무가 열두 행이 되어 44→38) ② 판 높이를 «헤더 높이 + 행 수 × 행 높이 + 여백»으로 계산한다.
-   ⚠ 메뉴에 행이 더 늘면 --pu-rows 를 그 수로 올린다(가장 긴 메뉴의 행 수 이상). 검사: tests/site-menu-panel.test.js  [puMenuRows] */
-.bh .header_wrap{--pu-row:38px;--pu-rows:12;--pu-pad:10px}
-.bh .header_wrap .main_menu .menu_dropdown-content{height:calc(var(--pu-row) * var(--pu-rows) + var(--pu-pad))}
-.bh .header_wrap .main_menu .menu_dropdown-content>li>a{line-height:var(--pu-row);padding:0}
-.bh .header_wrap.menu-open::before{height:calc(100% + var(--pu-row) * var(--pu-rows) + var(--pu-pad))}
+/* ══ [puMega] 펼침 메뉴 (대표 결정 2026-12-29 시안 1 「네 칸 펼침」) ══════════════════════
+   전에는 네 갈래가 한꺼번에 내려오고 흰 판 높이를 «가장 긴 메뉴의 행 수»로 계산해, 업무가 열두 줄이 되자 화면 절반을 덮었다.
+   이제 ① 가리킨 갈래만 열리고 ② 주요업무는 네 묶음이 가로로 놓이며 ③ 판은 제 내용만큼만 높다(높이를 박지 않는다).
+   테마 스크립트가 펼침마다 style="display:…" 를 직접 넣으므로 보임·숨김은 visibility 로 우리가 정한다. 글은 scripts/site-menu.js 가 그린다. */
+.bh .header_wrap.menu-open::before{height:100%;transition:none}
+.bh .header_wrap .main_menu,.bh .header_wrap .main_menu>ul>li.menu_dropdown:has(>.pu_mega){position:static}
+.bh .header_wrap .header,.bh .header_wrap .header>.bh_row{position:static}
+.bh .header_wrap .main_menu>ul>li>.menu_dropdown-content{display:block !important;visibility:hidden;opacity:0;top:100%;left:50%;width:180px;min-width:0;height:auto;margin-left:-90px;padding:8px;box-sizing:border-box;border-radius:0 0 10px 10px;background-color:#fff !important;box-shadow:0 14px 30px rgba(15,23,42,.16);transition:opacity .15s ease .12s,visibility 0s linear .27s}
+.bh .header_wrap .main_menu>ul>li:hover>.menu_dropdown-content,.bh .header_wrap .main_menu>ul>li.pu_on>.menu_dropdown-content{visibility:visible;opacity:1;z-index:1001;transition:opacity .15s ease .1s,visibility 0s linear .1s}
+.bh .header_wrap .main_menu>ul>li.pu_on>.menu_dropdown-content{transition:none}
+.bh .header_wrap .main_menu>ul:not(:hover)>li:not(.pu_on)>.menu_dropdown-content{pointer-events:none}
+.bh .header_wrap .main_menu>ul>li.pu_shut>.menu_dropdown-content{visibility:hidden !important}
+.bh .header_wrap .main_menu .menu_dropdown-content a{display:block;padding:9px 12px;border-radius:6px;background-color:transparent !important;color:#222 !important;font-size:16px;line-height:1.4;text-align:left}
+.bh .header_wrap .main_menu .menu_dropdown-content a::after{display:none}
+.bh .header_wrap .main_menu .menu_dropdown-content a:hover,.bh .header_wrap .main_menu .menu_dropdown-content a:focus-visible{background-color:#eef3fd !important;color:#1d3e8b !important}
+.bh .header_wrap .main_menu .menu_dropdown-content li.active>a{color:#1d3e8b !important;font-weight:700}
+.bh .header_wrap .main_menu a:focus-visible{outline:2px solid #1d3e8b;outline-offset:-2px}
+.bh .header_wrap.menu-open .main_menu>ul>li:hover>a,.bh .header_wrap.menu-open .main_menu>ul>li.pu_on>a{color:#1d3e8b !important;box-shadow:inset 0 -3px #1d3e8b}
+.bh .header_wrap .main_menu>ul>li>.pu_mega{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px;left:0;right:0;width:auto;margin:0;padding:30px max(24px,calc((100% - 1200px) / 2)) 0;border-radius:0}
+.bh .header_wrap .main_menu .pu_mega>li{padding:0;text-align:left}
+.bh .header_wrap .main_menu .pu_mega ul,.bh .header_wrap.menu-open .main_menu .pu_mega ul{display:block !important;position:static;margin:0 0 24px;padding:0;background:none;box-shadow:none}
+.pu_mega_t{display:block;padding:0 12px;color:#1d3e8b;font-size:19px;font-weight:700;line-height:1.4}
+.pu_mega_d{display:block;margin:2px 0 10px;padding:0 12px 12px;border-bottom:1px solid #d7deea;color:#5b6270;font-size:14px;line-height:1.5}
+.bh .header_wrap .main_menu .pu_mega>.pu_mega_all{grid-column:1 / -1;display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #e6eaf2}
+.bh .header_wrap .main_menu .pu_mega>.pu_mega_all a{flex:none;width:auto;color:#1d3e8b !important;font-weight:600}
+.pu_mega_all a:first-child::before{content:"→";float:right;margin-left:8px}
+.pu_mg>li:last-child>a::before{content:"→";float:right;margin-left:8px}
+/* 폰 메뉴 — 묶음을 누르면 그 묶음만 펼친다(details 라 스크립트가 없어도 열린다) */
+.pu_mg details{border-bottom:1px solid #eef1f6}
+.pu_mg summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 8px;color:#1d3e8b;font-size:17px;font-weight:600;cursor:pointer;list-style:none}
+.pu_mg summary::-webkit-details-marker{display:none}
+.pu_mg summary::after{content:"+";font-size:22px;font-weight:400}
+.pu_mg details[open]>summary::after{content:"−"}
+.pu_mg summary:focus-visible{outline:2px solid #1d3e8b;outline-offset:-2px}
+.pu_mg details>ul{margin:0;padding:4px 0;background:#f6f8fd;list-style:none}
+.pu_mg details>ul a{display:block;padding:12px 20px;color:#222;font-size:16px;line-height:1.4}
+.pu_mg details>ul li.active>a{color:#1d3e8b;font-weight:700}
+.bh .mobile_main_menu>ul>li>.pu_mg>li:last-child>a{padding:4px 8px;color:#1d3e8b;font-size:17px;font-weight:600}
+.bh .middle_breadcrumb_menu .pu_bc_g{padding:10px 16px 4px;border-top:1px solid rgba(255,255,255,.25);color:#c9d8f8;font-size:14px;font-weight:700}
 /* 상담문의 상자 — 오시는길 쪽 맨 위 (2026-12-07 홈페이지 손질)
    머리의 «상담문의» 단추가 inquiry/#contact 로 온다. 머리띠가 고정이라 그만큼 띄운다.
    번호를 누르면 전화가 걸리고, 방문 집계(pu-count.js)가 «전화 누름»으로 센다. */
@@ -139,13 +170,16 @@
 }
 
 /* ══ [puWork] 주요업무 세분화 (대표 지시 2026-12-27 「업무 범위를 디테일하게 · 포털하고 연결되는 부분을 세분화」) ══ */
-/* 쪽 위 하위 탭 — 열두 칸이라 여섯 칸씩 두 줄 */
+/* 쪽 위 띠 — 윗줄은 네 묶음, 아랫줄은 지금 묶음의 업무 (2026-12-29) */
 .bh .middle_sub_menu.pu_tabs{margin-top:-96px}
-.bh .middle_sub_menu.pu_tabs ul{max-width:1320px;margin:0 auto}
-.bh .middle_sub_menu.pu_tabs ul li{flex:0 0 16.6667%;max-width:16.6667%;height:48px}
-.bh .middle_sub_menu.pu_tabs ul li a{padding:0 4px;font-size:clamp(13px,1.45vw,16px);line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh .middle_sub_menu.pu_tabs ul{display:flex;justify-content:center;max-width:1100px;margin:0 auto;padding:0;list-style:none}
+.bh .middle_sub_menu.pu_tabs ul li{float:none;width:auto;height:48px;border:0}
+.bh .middle_sub_menu.pu_tabs ul li a{padding:0 18px;color:rgba(255,255,255,.82);font-size:16px;line-height:48px;white-space:nowrap}
+.bh .middle_sub_menu.pu_tabs .pu_tabs_g li{flex:1 1 0}
+.bh .middle_sub_menu.pu_tabs .pu_tabs_g li a{font-size:17px}
+.bh .middle_sub_menu.pu_tabs ul li a:hover{color:#fff}
+.bh .middle_sub_menu.pu_tabs .pu_tabs_i li.active a{background:none;font-weight:700;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 .bh .middle_sub_menu.pu_tabs ul li a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-.bh .middle_sub_menu.pu_tabs ul li:last-child{border-right:0}
 .pu_svc{max-width:1100px;margin:0 auto;color:#4d4b4c;word-break:keep-all}
 .pu_svc_add{margin-top:88px}
 .pu_svc_lead{max-width:760px;margin:0 auto 56px;font-size:18px;line-height:1.75;text-align:center}
