@@ -121,7 +121,53 @@
     }
   }
 
+  /* ④ PC 펼침 메뉴를 자판으로도 연다 (2026-12-29) — 마우스는 꾸밈(:hover)만으로 열린다. Tab 으로 들어오면 그 갈래가 열리고 Esc 로 닫힌다 */
+  function 자판메뉴() {
+    var 머리 = document.querySelector('.header_wrap');
+    var 메뉴 = 머리 && 머리.querySelector('.main_menu');
+    if (!메뉴) return;
+    function 닫기() {
+      var 열린 = 메뉴.querySelectorAll('.pu_on');
+      for (var i = 0; i < 열린.length; i++) 열린[i].classList.remove('pu_on');
+      if (열린.length && !머리.matches(':hover')) 머리.classList.remove('menu-open');
+    }
+    function 칸(el) {
+      while (el && el.parentNode !== 메뉴.firstElementChild) el = el.parentNode;
+      return el;
+    }
+    메뉴.addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible')) return;
+      var li = 칸(e.target);
+      if (!li || li.classList.contains('pu_on')) return;
+      닫기();
+      li.classList.add('pu_on');
+      머리.classList.add('menu-open');
+    });
+    메뉴.addEventListener('focusout', function (e) { if (!메뉴.contains(e.relatedTarget)) 닫기(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var li = 메뉴.querySelector('.pu_on') || 메뉴.querySelector('ul > li:hover:not(.pu_shut)');
+      if (!li) return;
+      li = 칸(li);
+      if (!li) return;
+      var 첫 = li.querySelector('a');
+      if (li.contains(document.activeElement) && 첫) 첫.focus();
+      닫기();
+      if (li.classList.contains('pu_shut')) return;
+      li.classList.add('pu_shut');
+      function 되살림(ev) {
+        if (ev && ev.type === 'focusout' && li.contains(ev.relatedTarget)) return;
+        li.classList.remove('pu_shut');
+        li.removeEventListener('mouseleave', 되살림);
+        li.removeEventListener('focusout', 되살림);
+      }
+      li.addEventListener('mouseleave', 되살림);
+      li.addEventListener('focusout', 되살림);
+    });
+  }
+
   function 시작() {
+    try { 자판메뉴(); } catch (e) { /* 못 이어도 마우스로는 열린다 */ }
     try { 묶음없음(); } catch (e) { /* 표시를 못 붙여도 쪽은 그대로 보인다 */ }
     try { 날짜만(); } catch (e) { /* 못 줄여도 쪽은 그대로 보인다 */ }
     try { 아래띠(); } catch (e) { /* 띠를 못 그려도 쪽은 그대로 보인다 */ }
