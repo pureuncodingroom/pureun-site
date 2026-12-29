@@ -146,15 +146,23 @@
     메뉴.addEventListener('focusout', function (e) { if (!메뉴.contains(e.relatedTarget)) 닫기(); });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      var li = 메뉴.querySelector('.pu_on') || 메뉴.querySelector('ul > li:hover');
+      var li = 메뉴.querySelector('.pu_on') || 메뉴.querySelector('ul > li:hover:not(.pu_shut)');
       if (!li) return;
       li = 칸(li);
-      if (li.contains(document.activeElement)) li.querySelector('a').focus();
+      if (!li) return;
+      var 첫 = li.querySelector('a');
+      if (li.contains(document.activeElement) && 첫) 첫.focus();
       닫기();
+      if (li.classList.contains('pu_shut')) return;
       li.classList.add('pu_shut');
-      function 되살림() { li.classList.remove('pu_shut'); }
-      li.addEventListener('mouseleave', 되살림, { once: true });
-      li.addEventListener('focusout', 되살림, { once: true });
+      function 되살림(ev) {
+        if (ev && ev.type === 'focusout' && li.contains(ev.relatedTarget)) return;
+        li.classList.remove('pu_shut');
+        li.removeEventListener('mouseleave', 되살림);
+        li.removeEventListener('focusout', 되살림);
+      }
+      li.addEventListener('mouseleave', 되살림);
+      li.addEventListener('focusout', 되살림);
     });
   }
 

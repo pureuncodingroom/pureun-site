@@ -29,12 +29,15 @@
    테마 스크립트가 펼침마다 style="display:…" 를 직접 넣으므로 보임·숨김은 visibility 로 우리가 정한다. 글은 scripts/site-menu.js 가 그린다. */
 .bh .header_wrap.menu-open::before{height:100%;transition:none}
 .bh .header_wrap .main_menu,.bh .header_wrap .main_menu>ul>li.menu_dropdown:has(>.pu_mega){position:static}
+.bh .header_wrap .main_menu{align-self:stretch}
+.bh .header_wrap .main_menu>ul,.bh .header_wrap .main_menu>ul>li{height:100%}
+.bh .header_wrap .main_menu>ul>li>a{display:inline-flex;align-items:center;justify-content:center;height:100%;box-sizing:border-box}
 .bh .header_wrap .header,.bh .header_wrap .header>.bh_row{position:static}
 .bh .header_wrap .main_menu>ul>li>.menu_dropdown-content{display:block !important;visibility:hidden;opacity:0;top:100%;left:50%;width:180px;min-width:0;height:auto;margin-left:-90px;padding:8px;box-sizing:border-box;border-radius:0 0 10px 10px;background-color:#fff !important;box-shadow:0 14px 30px rgba(15,23,42,.16);transition:opacity .15s ease .12s,visibility 0s linear .27s}
 .bh .header_wrap .main_menu>ul>li:hover>.menu_dropdown-content,.bh .header_wrap .main_menu>ul>li.pu_on>.menu_dropdown-content{visibility:visible;opacity:1;z-index:1001;transition:opacity .15s ease .1s,visibility 0s linear .1s}
 .bh .header_wrap .main_menu>ul>li.pu_on>.menu_dropdown-content{transition:none}
-.bh .header_wrap .main_menu>ul:not(:hover)>li:not(.pu_on)>.menu_dropdown-content{pointer-events:none}
-.bh .header_wrap .main_menu>ul>li.pu_shut>.menu_dropdown-content{visibility:hidden !important}
+.bh .header_wrap .main_menu>ul>li:not(:hover):not(.pu_on)>.menu_dropdown-content{pointer-events:none}
+.bh .header_wrap .main_menu>ul>li.pu_shut>.menu_dropdown-content{visibility:hidden !important;opacity:0 !important;pointer-events:none !important;transition:none !important}
 .bh .header_wrap .main_menu .menu_dropdown-content a{display:block;padding:9px 12px;border-radius:6px;background-color:transparent !important;color:#222 !important;font-size:16px;line-height:1.4;text-align:left}
 .bh .header_wrap .main_menu .menu_dropdown-content a::after{display:none}
 .bh .header_wrap .main_menu .menu_dropdown-content a:hover,.bh .header_wrap .main_menu .menu_dropdown-content a:focus-visible{background-color:#eef3fd !important;color:#1d3e8b !important}
@@ -56,12 +59,13 @@
 .pu_mg summary::-webkit-details-marker{display:none}
 .pu_mg summary::after{content:"+";font-size:22px;font-weight:400}
 .pu_mg details[open]>summary::after{content:"−"}
-.pu_mg summary:focus-visible{outline:2px solid #1d3e8b;outline-offset:-2px}
+.pu_mg summary:focus-visible,.pu_mg a:focus-visible{outline:2px solid #1d3e8b;outline-offset:-2px}
 .pu_mg details>ul{margin:0;padding:4px 0;background:#f6f8fd;list-style:none}
 .pu_mg details>ul a{display:block;padding:12px 20px;color:#222;font-size:16px;line-height:1.4}
 .pu_mg details>ul li.active>a{color:#1d3e8b;font-weight:700}
 .bh .mobile_main_menu>ul>li>.pu_mg>li:last-child>a{padding:4px 8px;color:#1d3e8b;font-size:17px;font-weight:600}
 .bh .middle_breadcrumb_menu .pu_bc_g{padding:10px 16px 4px;border-top:1px solid rgba(255,255,255,.25);color:#c9d8f8;font-size:14px;font-weight:700}
+.bh .middle_breadcrumb_menu a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 /* 상담문의 상자 — 오시는길 쪽 맨 위 (2026-12-07 홈페이지 손질)
    머리의 «상담문의» 단추가 inquiry/#contact 로 온다. 머리띠가 고정이라 그만큼 띄운다.
    번호를 누르면 전화가 걸리고, 방문 집계(pu-count.js)가 «전화 누름»으로 센다. */
